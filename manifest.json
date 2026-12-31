@@ -1,0 +1,10 @@
+{
+ "name": "Practical Physiology",
+ "short_name": "Practical Physiology",
+ "lang": "fa",
+ "dir": "rtl",
+ "start_url": ".",
+ "display": "standalone",
+ "background_color": "#ecfeff",
+ "theme_color": "#0e7490"
+}
