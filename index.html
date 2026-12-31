@@ -1109,6 +1109,7 @@ mjx-container[jax="SVG"] > svg { overflow: visible; }
 <script id="publishedStateScript">window.IS_PUBLIC_RELEASE = true;
 window.PORTAL_STORAGE_PREFIX = 'physio_1797371421696_';
 window.PORTAL_MODULES = {};
+</script>
 <script src="js/data/mod1.js"></script>
 <script src="js/data/mod2.js"></script>
 <script src="js/data/mod3.js"></script>
@@ -1116,7 +1117,7 @@ window.PORTAL_MODULES = {};
 <script src="js/data/mod5.js"></script>
 <script src="js/data/mod6.js"></script>
 <script src="js/data/mod7.js"></script>
-<script src="js/data/mod8.js"></script></script>
+<script src="js/data/mod8.js"></script>
 <!-- MathType/MathJax (online CDN CHTML build) — renders formulas as crisp selectable text -->
 <script>
 window.MathJax = {
@@ -1245,6 +1246,8 @@ window.MathJax = {
         <a class="action-pill-btn" href="flashcards.html"><span>🃏</span><span class="btn-label lang-fa">فلش‌کارت</span><span class="btn-label lang-en">Flashcards</span></a>
         <a class="action-pill-btn games-header-btn" href="games.html"><span>🎲</span><span class="btn-label lang-fa">اتاق بازی</span><span class="btn-label lang-en">Games</span></a>
         <a class="action-pill-btn" href="videos.html"><span>🎬</span><span class="btn-label lang-fa">ویدیوها</span><span class="btn-label lang-en">Videos</span></a>
+        <a class="action-pill-btn" href="mindmap.html"><span>🗺️</span><span class="btn-label lang-fa">نقشهٔ ذهنی</span><span class="btn-label lang-en">Mindmap</span></a>
+        <a id="chapterPdfLink" href="exports/physiology_practical-ch01.pdf" target="_blank" rel="noopener noreferrer" download class="action-pill-btn module-only-ctrl" title="دانلود و چاپ PDF این مبحث"><span>🖨️</span><span class="btn-label lang-fa">PDF / چاپ مبحث</span><span class="btn-label lang-en">Module PDF</span></a>
         <button id="toggleStudyBarBtn" class="action-pill-btn module-only-ctrl" type="button" title="ابزارهای مطالعه / Study Tools">
           <span>🖍</span>
           <span class="btn-label lang-fa">مطالعه</span>
@@ -1366,6 +1369,8 @@ window.MathJax = {
 <a href="exports/physiology_practical_questions_fa.pdf" download class="pdf-dl-btn"><span class="pdf-dl-title"><span class="lang-fa">فقط بانک سؤالات + پاسخنامه</span><span class="lang-en">Questions &amp; Key</span></span></a>
 <a href="flashcards.html" class="pdf-dl-btn"><span class="pdf-dl-title"><span class="lang-fa">🃏 فلش‌کارت تعاملی</span><span class="lang-en">🃏 Flashcards</span></span></a>
 <a href="games.html" class="pdf-dl-btn"><span class="pdf-dl-title"><span class="lang-fa">🎲 اتاق بازی</span><span class="lang-en">🎲 Games Room</span></span></a>
+<a href="mindmap.html" class="pdf-dl-btn"><span class="pdf-dl-title"><span class="lang-fa">🗺️ نقشهٔ ذهنی مباحث</span><span class="lang-en">🗺️ Module Mindmap</span></span></a>
+<a href="../../releases" class="pdf-dl-btn"><span class="pdf-dl-title"><span class="lang-fa">⬇️ نسخهٔ آفلاین کامل سایت (ZIP)</span><span class="lang-en">⬇️ Full Offline Site (ZIP)</span></span><span class="pdf-dl-meta"><span class="lang-fa">از بخش Releases گیت‌هاب؛ پس از استخراج، index.html را باز کنید</span><span class="lang-en">From GitHub Releases; unzip and open index.html</span></span></a>
 <a href="exports/physiology_practical-ch01.pdf" download class="pdf-dl-btn"><span class="pdf-dl-title"><span class="lang-fa">🔬 مبحث ۱: اصول آزمایشگاه، میکروسکوپ نوری، گسترش خونی و فرمول لکوسیتر</span><span class="lang-en">🔬 Module 1: Lab Safety, Light Microscopy, Blood Smear &amp; Differential Leukocyte Count</span></span><span class="pdf-dl-meta"><span class="lang-fa">PDF مبحث (با سؤالات و پاسخنامه)</span><span class="lang-en">Module PDF (with Q&amp;A)</span></span></a>
 <a href="exports/physiology_practical-ch02.pdf" download class="pdf-dl-btn"><span class="pdf-dl-title"><span class="lang-fa">🩸 مبحث ۲: شمارش گلبول‌های قرمز و سفید خون (RBC &amp; WBC Count)</span><span class="lang-en">🩸 Module 2: Red &amp; White Blood Cell Count (Hemocytometry)</span></span><span class="pdf-dl-meta"><span class="lang-fa">PDF مبحث (با سؤالات و پاسخنامه)</span><span class="lang-en">Module PDF (with Q&amp;A)</span></span></a>
 <a href="exports/physiology_practical-ch03.pdf" download class="pdf-dl-btn"><span class="pdf-dl-title"><span class="lang-fa">🧪 مبحث ۳: هماتوکریت، هموگلوبین، شاخص‌های گلبول قرمز و زمان سیلان و انعقاد</span><span class="lang-en">🧪 Module 3: Hematocrit, Hemoglobin, RBC Indices, Bleeding Time &amp; Clotting Time</span></span><span class="pdf-dl-meta"><span class="lang-fa">PDF مبحث (با سؤالات و پاسخنامه)</span><span class="lang-en">Module PDF (with Q&amp;A)</span></span></a>
@@ -2195,7 +2200,7 @@ window.MathJax = {
     stabilizeLatinParens(target);
     wrapChemTokens(target);
     moveTrailingPunctIntoFormula(target);
-    if (!window.MathJax || !window.MathJax.startup) { fixBidi(target); return; }
+    if (!window.MathJax || !window.MathJax.startup || !window.MathJax.startup.promise) { fixBidi(target); return; }
     const mj = window.MathJax;
     mj.startup.promise.then(() => {
       target.querySelectorAll('.mt-formula, .auto-math').forEach(el => {
@@ -2377,6 +2382,9 @@ window.MathJax = {
   async function openModule(modId, targetId) {
     const mod = window.PORTAL_MODULES[modId];
     if (!mod) return;
+    const _chPdf = document.getElementById('chapterPdfLink');
+    const _chNum = String(modId).match(/\d+/);
+    if (_chPdf && _chNum) _chPdf.href = 'exports/physiology_practical-ch' + String(Number(_chNum[0])).padStart(2, '0') + '.pdf';
     if (state.editMode) toggleEditMode(false);
     const token = ++openModuleToken;
     const data = await getModuleData(modId);
@@ -2640,7 +2648,7 @@ window.MathJax = {
     return `
       <div class="figure-gallery-box" data-gal-ch="${chIdx}" data-gal-sp="${spIdx}" data-cur="0">
         <div class="gallery-header-bar">
-          <span class="gallery-fig-tag">${galleryText(f.tag) || 'تصویر'}</span>
+          <span class="gallery-fig-tag">شکل ${faNum(figModuleNumber(chIdx, spIdx, 0))}: ${galleryText(f.tag) || 'تصویر'}</span>
           <div style="display:flex;gap:0.35rem;align-items:center">
             ${delBtn}
           </div>
@@ -2655,7 +2663,7 @@ window.MathJax = {
             ${navBtns}
             <span class="gallery-counter" dir="ltr" aria-live="polite">1 / ${figures.length}</span>
           </div>
-          <div class="gallery-cap-text">${galleryText(f.caption)}</div>
+          <div class="gallery-cap-text"><strong>شکل ${faNum(figModuleNumber(chIdx, spIdx, 0))}:</strong> ${galleryText(f.caption || f.tag || '')}</div>
           ${thumbs}
         </div>
       </div>
@@ -3803,6 +3811,15 @@ window.MathJax = {
     window.addEventListener('scroll', updateReadingProgress, { passive: true });
   }
 
+  function figModuleNumber(chIdx, spIdx, idx) {
+    let n = idx + 1;
+    try {
+      (currentData.chapters || []).forEach((ch, ci) => (ch.spreads || []).forEach((sp, si) => {
+        if (ci < chIdx || (ci === chIdx && si < spIdx)) n += (sp.figures || []).length;
+      }));
+    } catch (_) {}
+    return n;
+  }
   function updateGalleryBox(box, chIdx, spIdx, idx) {
     const figs = currentData.chapters[chIdx].spreads[spIdx].figures;
     const f = figs[idx];
@@ -3810,10 +3827,10 @@ window.MathJax = {
     box.dataset.cur = idx;
     $('.gallery-counter', box).textContent = `${idx + 1} / ${figs.length}`;
     $('.gallery-media img', box).alt = f.tag || '';
-    $('.gallery-fig-tag', box).textContent = f.tag || 'تصویر';
+    $('.gallery-fig-tag', box).textContent = 'شکل ' + faNum(figModuleNumber(chIdx, spIdx, idx)) + ': ' + (f.tag || 'تصویر');
     $('.gallery-media img', box).src = f.src;
     $('.gallery-media', box).dataset.openLightbox = `${chIdx},${spIdx},${idx}`;
-    $('.gallery-cap-text', box).textContent = f.caption || '';
+    $('.gallery-cap-text', box).innerHTML = '<strong>شکل ' + faNum(figModuleNumber(chIdx, spIdx, idx)) + ':</strong> ' + galleryText(f.caption || f.tag || '');
     const del = $('[data-gal-del]', box);
     if (del) del.dataset.galDel = `${chIdx},${spIdx},${idx}`;
     $$('.gallery-thumb', box).forEach((t, i) => t.classList.toggle('active', i === idx));
@@ -3830,6 +3847,8 @@ window.MathJax = {
     applyTheme(state.themeMode);
     renderHomepage();
     bindEvents();
+    const _hashMod = String(window.location.hash || '').replace('#', '');
+    if (/^mod\d+$/.test(_hashMod) && window.PORTAL_MODULES[_hashMod]) openModule(_hashMod, null);
     updateStorageUsage();
   }
 

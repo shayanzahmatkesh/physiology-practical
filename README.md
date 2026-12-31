@@ -4,7 +4,7 @@ A bilingual (Persian/English) study portal for the practical physiology laborato
 
 **Live site:** https://shayanzahmatkesh.github.io/physiology-practical/
 
-**Offline copy:** download the repository as a ZIP from GitHub (Code → Download ZIP), unzip it, and open `index.html` — or serve the folder locally (below). Flashcards, games, and the PDFs work without a connection; YouTube videos need one.
+**Offline copy:** grab the ZIP from the repository's [Releases](../../releases) page, unzip it, and open `index.html` — or serve the folder locally (below). Flashcards, games, and the PDFs work without a connection; YouTube videos need one.
 
 ## What's inside
 
@@ -17,16 +17,16 @@ A bilingual (Persian/English) study portal for the practical physiology laborato
 7. Electrocardiography & ECG Interpretation
 8. Pulmonary Function Tests & Spirometry (PFTs)
 
-Across the 8 modules: **44 sections, 177 captioned figures, and 200 questions** with descriptive answer keys, an exam-eve summary at the end of every module, 13 curated YouTube videos, spaced-repetition flashcards (SM-2) built from every question and summary, a small games room, and an interactive mindmap.
+Across the 8 modules: **44 sections, 177 numbered figures, and 200 questions** with descriptive answer keys, an exam-eve summary at the end of every module, 13 curated YouTube videos (`videos.html`), spaced-repetition flashcards (SM-2) built from every question and summary (`flashcards.html`), a small games room, and a module/section mindmap (`mindmap.html`).
 
 ## Print editions
 
 In `exports/`:
 
-- `physiology_practical_complete_guide_fa.pdf` — the full Persian guide with questions and answer keys
-- `physiology_practical_handout_fa.pdf` — lessons and summaries only
-- `physiology_practical_questions_fa.pdf` — question bank with answer keys
-- `physiology_practical-ch01.pdf` … `physiology_practical-ch08.pdf` — one PDF per module, with its questions
+- `physiology_practical_complete_guide_fa.pdf` — the full Persian guide with questions and answer keys (111 pp.)
+- `physiology_practical_handout_fa.pdf` — lessons and summaries only (76 pp.)
+- `physiology_practical_questions_fa.pdf` — question bank with answer keys (52 pp.)
+- `physiology_practical-ch01.pdf` … `physiology_practical-ch08.pdf` — one PDF per module, with its questions (20/19/16/17/14/16/16/13 pp.)
 
 The PDFs are typeset with the SEMUMS design studio: A4, clickable table of contents and bookmarks, studio cover, session covers, header, and footer.
 
