@@ -13,9 +13,10 @@
 <link rel="stylesheet" href="vendor/cm-chessboard/assets/extensions/promotion-dialog/promotion-dialog.css">
 <style>
 #board{width:min(100%,640px);margin:0 auto;direction:ltr}
-#board .cm-chessboard .board .square.white{fill:#ecfeff}
+#board .cm-chessboard .board .square.white{fill:#eff6ff}
 #board .cm-chessboard .board .square.black{fill:#b07a45}
 </style>
+<link rel="stylesheet" href="../css/v3.css">
 </head>
 <body>
 <div class="g-wrap">
@@ -206,5 +207,6 @@ $("#undoBtn").onclick=()=>{
 newGame();
 window.__chess={get chess(){return chess},applyMove,aiTurn,newGame};
 </script>
+<script src="../js/v3.js"></script>
 </body>
 </html>

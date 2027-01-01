@@ -1,6 +1,6 @@
 /* Native In-Browser Spaced-Repetition Flashcard Studio (SM-2 + localStorage)
    Practical Physiology portal (🔬, teal theme), adapted from the Bacteriology
-   js/flashcards.js system. Powers ALL module MCQs (faculty (professor) +
+   js/flashcards.js system. Powers ALL module MCQs (AI-generated +
    basic-sciences) + exam-night summary cards across all
    8 GI-anatomy modules, bilingual FA/EN, with zero external apps.
    Works standalone on flashcards.html (auto-open) and as an in-page modal
@@ -41,7 +41,7 @@
   let loadingPromise = null;
   let state = loadState();
   let activeMod = 'all';
-  let activeType = 'all'; // all | due | professor | basic_sciences | summary | starred
+  let activeType = 'all'; // all | due | authored_ai | summary | starred
   let deck = [];
   let cursor = 0;
   let flipped = false;
@@ -106,8 +106,7 @@
           (mod.sections || []).forEach(s => { secTitle[s.id] = { fa: s.titleFa || '', en: s.titleEn || s.titleFa || '' }; });
           // 1. MCQ Cards — every question of the module, truthfully typed
           (mod.quiz || []).forEach((q, qi) => {
-            const qt = (q.questionType === 'basic_sciences' || q.questionType === 'professor')
-              ? q.questionType : 'professor';
+            const qt = 'authored_ai'; // all questions are AI-generated (تألیفی با هوش مصنوعی)
             cards.push({
               id: `${modId}-q-${q.id || qi}`,
               modId,
@@ -208,8 +207,7 @@
       if (activeMod !== 'all' && c.modId !== activeMod) return false;
       const rec = getCardRec(c.id);
       if (activeType === 'due') return rec.due === 0 || rec.due <= now;
-      if (activeType === 'basic_sciences') return c.qType === 'basic_sciences';
-      if (activeType === 'professor') return c.qType === 'professor';
+      if (activeType === 'authored_ai') return c.qType === 'authored_ai';
       if (activeType === 'summary') return c.kind === 'summary';
       if (activeType === 'starred') return !!rec.starred;
       return true;
@@ -436,16 +434,15 @@
     modalEl.querySelector('.fc-shell').setAttribute('dir', en ? 'ltr' : 'rtl');
     modalEl.querySelector('#fcLangBtn').textContent = en ? 'فا' : 'EN';
     const nQ = countBy(c => c.kind === 'mcq');
-    const nBs = countBy(c => c.qType === 'basic_sciences');
-    const nProf = countBy(c => c.qType === 'professor');
+    const nAi = countBy(c => c.qType === 'authored_ai');
     const nSum = countBy(c => c.kind === 'summary');
     modalEl.querySelector('.fc-title').textContent = en
       ? 'Interactive Practical Physiology Flashcards (Spaced Repetition)'
       : 'فلش‌کارت تعاملی فیزیولوژی عملی';
     modalEl.querySelector('.fc-subtitle').textContent = allCards.length
       ? (en
-        ? `${nQ} MCQs (${nProf} faculty + ${nBs} basic-sciences) + ${nSum} exam-night summary cards (8 modules) • SM-2 progress saved locally`
-        : `${faNum(nQ)} سؤال (${faNum(nProf)} سؤالات اساتید + ${faNum(nBs)} سؤالات علوم پایه) + ${faNum(nSum)} کارت خلاصهٔ شب‌امتحانی (۸ مبحث) • ذخیرهٔ خودکار پیشرفت در مرورگر`)
+        ? `${nQ} AI-generated MCQs + ${nSum} exam-night summary cards (8 modules) • SM-2 progress saved locally`
+        : `${faNum(nQ)} سؤال تألیفی با هوش مصنوعی + ${faNum(nSum)} کارت خلاصهٔ شب‌امتحانی (۸ مبحث) • ذخیرهٔ خودکار پیشرفت در مرورگر`)
       : (en ? 'Loading…' : 'در حال بارگذاری…');
 
     const sel = modalEl.querySelector('#fcModSelect');
@@ -460,8 +457,7 @@
     const types = [
       ['all', en ? 'All' : 'همه'],
       ['due', en ? 'Due Now' : 'مرور امروز'],
-      ['basic_sciences', en ? 'Basic Sciences Questions' : 'سؤالات علوم پایه'],
-      ['professor', en ? 'Faculty Questions' : 'سؤالات اساتید'],
+      ['authored_ai', en ? 'AI-generated Questions' : 'سؤالات تألیفی با هوش مصنوعی'],
       ['summary', en ? 'Summaries' : 'خلاصه‌ها'],
       ['starred', en ? '★ Starred' : '★ نشان‌شده']
     ];
@@ -497,11 +493,7 @@
 
     const typeBadge = c.kind === 'summary'
       ? `<span class="fc-badge is-sum">${en ? 'Summary' : 'خلاصهٔ شب‌امتحانی'}</span>`
-      : c.qType === 'basic_sciences'
-        ? `<span class="fc-badge is-bs">${en ? 'Basic Sciences' : 'سؤالات علوم پایه'}</span>`
-        : c.qType === 'professor'
-          ? `<span class="fc-badge is-cha">${en ? 'Faculty Questions' : 'سؤالات اساتید'}</span>`
-          : `<span class="fc-badge">${en ? 'Faculty Questions' : 'سؤالات اساتید'}</span>`;
+      : `<span class="fc-badge is-cha">${en ? 'AI-generated' : 'تألیفی با هوش مصنوعی'}</span>`;
 
     const counterTxt = en ? `${cursor + 1} / ${deck.length}` : `${faNum(cursor + 1)} از ${faNum(deck.length)}`;
     const secTxt = (en ? c.sectionEn : c.sectionFa)
@@ -633,8 +625,7 @@
       return {
         total: allCards.length,
         mcq: countBy(c => c.kind === 'mcq'),
-        basic_sciences: countBy(c => c.qType === 'basic_sciences'),
-        professor: countBy(c => c.qType === 'professor'),
+        authored_ai: countBy(c => c.qType === 'authored_ai'),
         summary: countBy(c => c.kind === 'summary'),
         perModule: per
       };

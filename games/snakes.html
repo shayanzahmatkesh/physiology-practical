@@ -10,6 +10,7 @@
 <script src="../js/font-scale.js"></script>
 <style>#board{width:min(100%,620px);height:auto;display:block;margin:0 auto;direction:ltr}
 .pawn{transition:transform .3s ease}</style>
+<link rel="stylesheet" href="../css/v3.css">
 </head>
 <body>
 <div class="g-wrap">
@@ -90,7 +91,7 @@ function snakePath(a,b,seed){
 }
 function render(){
   let g=`<defs><filter id="sh" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-opacity=".3"/></filter></defs>`;
-  const palette=["#fdf6e3","#ecfeff","#fdeeda","#e8f3e4","#f3eafd"];
+  const palette=["#fdf6e3","#eff6ff","#fdeeda","#e8f3e4","#f3eafd"];
   for(let n=1;n<=100;n++){
     const r=Math.floor((n-1)/10), c0=(n-1)%10, c=r%2===0?c0:9-c0;
     const x=c*CELL, y=600-(r+1)*CELL;
@@ -198,5 +199,6 @@ $("#modeSeg").addEventListener("click",e=>{
 newGame();
 window.__snakes={get players(){return players},get turn(){return turn},roll,newGame};
 </script>
+<script src="../js/v3.js"></script>
 </body>
 </html>

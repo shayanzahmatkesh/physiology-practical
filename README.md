@@ -17,16 +17,15 @@ A bilingual (Persian/English) study portal for the practical physiology laborato
 7. Electrocardiography & ECG Interpretation
 8. Pulmonary Function Tests & Spirometry (PFTs)
 
-Across the 8 modules: **44 sections, 177 numbered figures, and 200 questions** with descriptive answer keys, an exam-eve summary at the end of every module, 13 curated YouTube videos (`videos.html`), spaced-repetition flashcards (SM-2) built from every question and summary (`flashcards.html`), a small games room, and a module/section mindmap (`mindmap.html`).
+Across the 8 modules: **44 sections, 177 numbered figures, and 200 AI-generated questions** (تألیفی با هوش مصنوعی) with descriptive answer keys, an exam-eve summary at the end of every module, 13 curated YouTube videos (`videos.html`), spaced-repetition flashcards (SM-2) built from every question and summary (`flashcards.html`), a small games room, and a module/section mindmap (`mindmap.html`).
 
 ## Print editions
 
 In `exports/`:
 
-- `physiology_practical_complete_guide_fa.pdf` — the full Persian guide with questions and answer keys (111 pp.)
-- `physiology_practical_handout_fa.pdf` — lessons and summaries only (76 pp.)
-- `physiology_practical_questions_fa.pdf` — question bank with answer keys (52 pp.)
-- `physiology_practical-ch01.pdf` … `physiology_practical-ch08.pdf` — one PDF per module, with its questions (20/19/16/17/14/16/16/13 pp.)
+- `physiology_practical_complete_guide_fa.pdf` — the full Persian guide, **without sample questions** (101 pp.)
+- `physiology_practical_handout_fa.pdf` — lessons and summaries only, no sample questions (101 pp.)
+- `physiology_practical-ch01.pdf` … `physiology_practical-ch08.pdf` — one PDF per module, no sample questions (20/19/13/15/10/13/15/10 pp.)
 
 The PDFs are typeset with the SEMUMS design studio: A4, clickable table of contents and bookmarks, studio cover, session covers, header, and footer.
 

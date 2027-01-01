@@ -50,16 +50,16 @@ html { font-size: calc(16px * var(--font-scale, 1)); }
 .font-scale-ctrl {
   display: inline-flex; align-items: stretch; gap: 2px; padding: 2px;
   flex-shrink: 0; direction: ltr;
-  border: 1px solid #a5f3fc; border-radius: 999px; background: #fff;
+  border: 1px solid #bfdbfe; border-radius: 999px; background: #fff;
 }
 .font-scale-ctrl button {
-  appearance: none; border: none; background: transparent; color: #155e75;
+  appearance: none; border: none; background: transparent; color: #1e3a8a;
   font-family: inherit; font-size: 13px; font-weight: 800; line-height: 1;
   min-height: 28px; padding: 0 8px; border-radius: 999px; cursor: pointer;
   display: inline-flex; align-items: center; justify-content: center;
 }
-.font-scale-ctrl button:hover:not(:disabled) { background: #ecfeff; color: #0e7490; }
-.font-scale-ctrl button:focus-visible { outline: 2px solid #0e7490; outline-offset: 1px; }
+.font-scale-ctrl button:hover:not(:disabled) { background: #eff6ff; color: #1d4ed8; }
+.font-scale-ctrl button:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 1px; }
 [data-font-scale][disabled] { opacity: .4; pointer-events: none; }
 .font-scale-control .seg-btn { min-width: 2.2rem; }
 
@@ -94,7 +94,7 @@ html, body { overflow-x: clip; }
 
 /* v13 a11y */
 :root{--text-muted:#6b4f35}
-:focus-visible{outline:2px solid #0e7490;outline-offset:2px}
+:focus-visible{outline:2px solid #1d4ed8;outline-offset:2px}
 
 /* v13 header compact */
 @media (max-width:768px){.header-actions .seg-btn{min-height:34px}.action-pill-btn{min-height:34px;min-width:40px}html{scroll-padding-top:132px}#globalSearchInput{font-size:16px;min-height:40px}.quiz-opt-en,.quiz-opt-btn{font-size:1rem}.atlas-table{font-size:.85rem}}
