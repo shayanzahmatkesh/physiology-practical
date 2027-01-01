@@ -23,8 +23,7 @@ Across the 8 modules: **44 sections, 177 numbered figures, and 200 AI-generated 
 
 In `exports/`:
 
-- `physiology_practical_complete_guide_fa.pdf` — the full Persian guide, **without sample questions** (101 pp.)
-- `physiology_practical_handout_fa.pdf` — lessons and summaries only, no sample questions (101 pp.)
+- `physiology_practical_handout_fa.pdf` — the full Persian guide, **without sample questions** (101 pp.)
 - `physiology_practical-ch01.pdf` … `physiology_practical-ch08.pdf` — one PDF per module, no sample questions (20/19/13/15/10/13/15/10 pp.)
 
 The PDFs are typeset with the SEMUMS design studio: A4, clickable table of contents and bookmarks, studio cover, session covers, header, and footer.
